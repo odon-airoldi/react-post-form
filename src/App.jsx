@@ -1,120 +1,68 @@
 import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
+import '../node_modules/bootstrap/dist/css/bootstrap.css'
 import './App.css'
 
 function App() {
-  const [count, setCount] = useState(0)
+
+
+  const [dataForm, setDataForm] = useState({})
+
+  console.log(dataForm)
+
+  function handlerInput(e) {
+
+    setDataForm({ ...dataForm, [e.target.name]: e.target.value })
+
+    console.log(dataForm.name)
+  }
+
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="container py-5">
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+      <form className="row g-3">
+        <div className="col-12">
+          <label className="form-label">Author</label>
+          <input type="text" className="form-control" id="" name="Author" value={dataForm.name} onChange={handlerInput} />
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="col-12">
+          <label className="form-label">Title</label>
+          <input type="text" className="form-control" id="" name="Title" value={dataForm.name} onChange={handlerInput} />
         </div>
-      </section>
+        <div className="col-12">
+          <label className="form-label">Body</label>
+          <input type="text" className="form-control" id="" name="Body" value={dataForm.name} onChange={handlerInput} />
+        </div>
+        <div className="col-12">
+          <div className="form-check">
+            <input className="form-check-input" type="checkbox" id="gridCheck" />
+            <label className="form-check-label">
+              Public
+            </label>
+          </div>
+        </div>
+        <div className="col-12">
+          <button type="submit" className="btn btn-primary">Sign in</button>
+        </div>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <div className="col-sm-10">
+          <div className="form-check">
+            <input className="form-check-input" type="radio" name="gridRadios" id="gridRadios1" value="option1" />
+            <label className="form-check-label" for="gridRadios1">
+              Public
+            </label>
+          </div>
+          <div className="form-check">
+            <input className="form-check-input" type="radio" name="gridRadios" id="gridRadios2" value="option2" />
+            <label className="form-check-label" for="gridRadios2">
+              Draft
+            </label>
+          </div>
+        </div>
+
+      </form >
+
+    </div >
   )
 }
 
